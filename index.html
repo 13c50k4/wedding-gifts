@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Presentes - Marcella & Levente</title>
+  <style>
+    :root {
+      --bg: #fff8f3;
+      --card: #ffffff;
+      --text: #3f332f;
+      --muted: #7a6962;
+      --accent: #c89b7b;
+      --accent-dark: #9f7357;
+      --soft: #f3e3d8;
+      --border: #ead8cc;
+      --success: #6f8f72;
+      --shadow: 0 18px 40px rgba(89, 59, 45, 0.12);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(200, 155, 123, 0.18), transparent 35%),
+        linear-gradient(180deg, #fffaf6 0%, var(--bg) 100%);
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 40px 0 64px;
+    }
+
+    header {
+      text-align: center;
+      padding: 48px 20px 36px;
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before,
+    header::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(200, 155, 123, 0.13);
+      z-index: 0;
+    }
+
+    header::before {
+      top: -90px;
+      left: -80px;
+    }
+
+    header::after {
+      bottom: -110px;
+      right: -80px;
+    }
+
+    header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 13px;
+      color: var(--accent-dark);
+      margin-bottom: 12px;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 7vw, 74px);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .subtitle {
+      max-width: 760px;
+      margin: 22px auto 0;
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      font-family: Arial, sans-serif;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-size: 15px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      font-family: Arial, sans-serif;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(89, 59, 45, 0.16);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--accent-dark);
+      border: 1px solid var(--border);
+    }
+
+    .section-title {
+      margin: 54px 0 18px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-title h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+    }
+
+    .section-title p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 24px 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .gift-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .gift-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(89, 59, 45, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gift-image {
+      height: 190px;
+      background: var(--soft);
+      display: grid;
+      place-items: center;
+      font-size: 58px;
+    }
+
+    .gift-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      font-family: Arial, sans-serif;
+    }
+
+    .gift-category {
+      width: fit-content;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #fbf1eb;
+      color: var(--accent-dark);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .gift-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .gift-description {
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+      flex: 1;
+    }
+
+    .gift-price {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--accent-dark);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .small-btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 11px 12px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+    }
+
+    .reserve {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .contribute {
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    .money-section {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 24px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .money-section h2 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+    }
+
+    .money-section p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-family: Arial, sans-serif;
+    }
+
+    .bank-box {
+      margin-top: 20px;
+      display: grid;
+      gap: 10px;
+      font-family: Arial, sans-serif;
+    }
+
+    .bank-row {
+      padding: 12px 14px;
+      background: #fff9f5;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .bank-row span:first-child {
+      color: var(--muted);
+    }
+
+    .bank-row strong {
+      text-align: right;
+    }
+
+    .copy-btn {
+      margin-top: 12px;
+      width: fit-content;
+    }
+
+    .qr-card {
+      background: #fff9f5;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .qr-card img {
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 1;
+      object-fit: contain;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 10px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .qr-fallback {
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 1;
+      margin: 0 auto;
+      border-radius: 18px;
+      border: 2px dashed var(--accent);
+      color: var(--accent-dark);
+      background: #fff;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 46px;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+    }
+
+    @media (max-width: 900px) {
+      .gift-grid,
+      .money-section {
+        grid-template-columns: 1fr;
+      }
+
+      .gift-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        width: min(100% - 20px, 1120px);
+        padding-top: 18px;
+      }
+
+      header {
+        padding: 38px 18px 30px;
+      }
+
+      .gift-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .money-section {
+        padding: 22px;
+      }
+
+      .bank-row strong {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="eyebrow">Lista de Presentes</div>
+      <h1>Marcella & Levente</h1>
+      <p class="subtitle">
+        A sua presença já é o nosso maior presente. Mas, se você quiser nos ajudar a construir esse novo capítulo,
+        preparamos algumas ideias de presentes e também uma opção para contribuição via transferência.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#presentes">Ver presentes</a>
+        <a class="btn btn-secondary" href="#contribuicao">Enviar contribuição</a>
+      </div>
+    </header>
+
+    <section id="presentes">
+      <div class="section-title">
+        <div>
+          <h2>Nossa lista</h2>
+          <p>Escolha um presente ou envie uma contribuição com carinho.</p>
+        </div>
+      </div>
+
+      <div class="filters" id="filters"></div>
+      <div class="gift-grid" id="giftGrid"></div>
+    </section>
+
+    <section class="money-section" id="contribuicao">
+      <div>
+        <h2>Contribuição em dinheiro</h2>
+        <p>
+          Caso prefira, você também pode contribuir diretamente para a nossa conta. É só escanear o QR code
+          ou copiar os dados abaixo.
+        </p>
+
+        <div class="bank-box" id="bankDetails2">
+        <div class="bank-row">
+          <span>Nome</span>
+          <strong>Marcella Alves da Silva</strong>
+        </div>
+      
+        <div class="bank-row">
+          <span>Banco</span>
+          <strong>Wisetag: @marcellaa24</strong>
+        </div>
+
+      
+        <div class="bank-row">
+          <span>Referência</span>
+          <strong>Presente de casamento - Marcella &amp; Levente</strong>
+        </div>
+      </div>
+      </div>
+
+      
+      <div class="qr-card">
+        <!-- Para usar seu QR code: coloque a imagem na mesma pasta deste arquivo e nomeie como qr-code.png.
+             Ou troque o src abaixo pelo link da imagem do seu QR code. -->
+        <img src="IMG_3964.jpg" alt="QR Code para contribuição" />
+        <div class="qr-fallback">Coloque aqui a imagem do seu QR code<br />arquivo: qr-code.png</div>
+        <div class="note">Wise of Marcella.</div>
+      </div>
+
+      <div class="bank-box" id="bankDetails2">
+        <div class="bank-row">
+          <span>Nome</span>
+          <strong>Molnár Levente</strong>
+        </div>
+      
+        <div class="bank-row">
+          <span>Banco</span>
+          <strong>Revolut: @leventxz60</strong>
+        </div>
+
+      
+        <div class="bank-row">
+          <span>Referência</span>
+          <strong>Presente de casamento - Marcella &amp; Levente</strong>
+        </div>
+      </div>
+      </div>
+
+
+            <div class="qr-card">
+        <!-- Para usar seu QR code: coloque a imagem na mesma pasta deste arquivo e nomeie como qr-code.png.
+             Ou troque o src abaixo pelo link da imagem do seu QR code. -->
+        <img src="levi_rev.png" alt="QR Code para contribuição" />
+        <div class="qr-fallback">Coloque aqui a imagem do seu QR code<br />arquivo: qr-code.png</div>
+        <div class="note">Revolut of Levente.</div>
+      </div>
+    </section>
+
+    
+
+    <footer>
+      Com amor, Marcella & Levente ♡
+    </footer>
+  </main>
+
+  <script>
+    /************************************************************
+     * PERSONALIZE AQUI
+     ************************************************************/
+
+    const coupleName = "Marcella & Levente";
+
+    // Coloque seu WhatsApp com código do país, sem espaços. Exemplo Brasil: 5511999999999
+    // Se não quiser usar WhatsApp, deixe vazio: ""
+    const whatsappNumber = "";
+
+    // Dados para transferência. Edite conforme sua conta.
+    const bankInfo = {
+      nome: "Marcella Alves da Silva",
+      banco: "Revolut: @marcel928v",
+      iban: "COLOQUE SEU IBAN OU CHAVE PIX AQUI",
+      bic: "COLOQUE O BIC/SWIFT SE TIVER",
+      referencia: "Presente de casamento - Marcella & Levente"
+    };
+
+    // Edite, remova ou adicione presentes aqui.
+    // image pode ser emoji, ou você pode usar imagem trocando por: "img/presente1.jpg"
+    const gifts = [
+      {
+            "title": "Jantar romantico",
+            "category": "Experiencia",
+            "price": "18 000 Ft.",
+            "description": "Uma noite especial para celebrarmos esse novo comeco.",
+            "image": "🍽️"
+      },
+      {
+            "title": "Cafe da manha especial",
+            "category": "Experiencia",
+            "price": "16 000 Ft.",
+            "description": "Para comecarmos um dia da lua de mel com muito carinho.",
+            "image": "🥐"
+      },
+      {
+            "title": "Spa para o casal",
+            "category": "Experiencia",
+            "price": "20 000 Ft.",
+            "description": "Um momento de descanso e relaxamento para o casal.",
+            "image": "💆"
+      },
+      {
+            "title": "Noite de vinhos",
+            "category": "Experiencia",
+            "price": "13 000 Ft.",
+            "description": "Uma experiencia gostosa para brindarmos essa nova fase.",
+            "image": "🍷"
+      },
+      {
+            "title": "Passeio turistico",
+            "category": "Experiencia",
+            "price": "15 000 Ft.",
+            "description": "Para criarmos memorias especiais em um lugar novo.",
+            "image": "🗺️"
+      },
+      {
+            "title": "Noite em hotel",
+            "category": "Lua de mel",
+            "price": "25 000 Ft.",
+            "description": "Uma diaria para tornar a nossa viagem ainda mais especial.",
+            "image": "🏨"
+      },
+      {
+            "title": "Almoco na lua de mel",
+            "category": "Lua de mel",
+            "price": "16 000 Ft.",
+            "description": "Uma refeicao especial durante a nossa viagem.",
+            "image": "🍝"
+      },
+      {
+            "title": "Jantar na lua de mel",
+            "category": "Lua de mel",
+            "price": "22 000 Ft.",
+            "description": "Um jantar romantico para celebrarmos como recem-casados.",
+            "image": "🕯️"
+      },
+      {
+            "title": "Passagens ou transporte",
+            "category": "Lua de mel",
+            "price": "25 000 Ft.",
+            "description": "Uma ajuda para nossos deslocamentos durante a viagem.",
+            "image": "✈️"
+      },
+      {
+            "title": "Kit cozinha",
+            "category": "Casa",
+            "price": "16 000 Ft.",
+            "description": "Utensilios praticos para deixarmos nossa rotina mais facil.",
+            "image": "🍴"
+      },
+      {
+            "title": "Decoracao para casa",
+            "category": "Decoracao",
+            "price": "15 000 Ft.",
+            "description": "Para deixarmos nosso cantinho com a nossa cara.",
+            "image": "🏡"
+      },
+      {
+            "title": "Air fryer",
+            "category": "Eletrodomesticos",
+            "price": "23 000 Ft.",
+            "description": "Para facilitar receitas rapidas e praticas no dia a dia.",
+            "image": "🍟"
+      },
+      {
+            "title": "Cafeteira",
+            "category": "Eletrodomesticos",
+            "price": "20 000 Ft.",
+            "description": "Para muitos cafes especiais na nossa rotina.",
+            "image": "☕"
+      },
+      {
+            "title": "Aspirador de po",
+            "category": "Eletrodomesticos",
+            "price": "17 000 Ft.",
+            "description": "Uma ajuda muito util para manter a casa em ordem.",
+            "image": "🧹"
+      }
+];
+
+    /************************************************************
+     * NÃO PRECISA EDITAR ABAIXO, A MENOS QUE QUEIRA ALTERAR FUNÇÕES
+     ************************************************************/
+
+    document.querySelector("h1").textContent = coupleName;
+    document.querySelector("footer").innerHTML = `Com amor, ${coupleName} ♡`;
+
+    const giftGrid = document.getElementById("giftGrid");
+    const filters = document.getElementById("filters");
+    const bankDetails = document.getElementById("bankDetails");
+
+    const categories = ["Todos", ...new Set(gifts.map(gift => gift.category))];
+    let activeCategory = "Todos";
+
+    function renderFilters() {
+      filters.innerHTML = categories.map(category => `
+        <button class="filter-btn ${category === activeCategory ? "active" : ""}" onclick="setCategory('${category}')">
+          ${category}
+        </button>
+      `).join("");
+    }
+
+    function setCategory(category) {
+      activeCategory = category;
+      renderFilters();
+      renderGifts();
+    }
+
+    function renderGifts() {
+      const filteredGifts = activeCategory === "Todos"
+        ? gifts
+        : gifts.filter(gift => gift.category === activeCategory);
+
+      giftGrid.innerHTML = filteredGifts.map(gift => `
+        <article class="gift-card">
+          <div class="gift-image">${renderGiftImage(gift.image, gift.title)}</div>
+          <div class="gift-body">
+            <div class="gift-category">${gift.category}</div>
+            <div class="gift-title">${gift.title}</div>
+            <div class="gift-description">${gift.description}</div>
+            <div class="gift-price">${gift.price}</div>
+            <div class="card-actions">
+              <a class="small-btn contribute" href="#contribuicao">
+                Enviar dinheiro
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderGiftImage(image, title) {
+      const isImageFile = image.includes(".") || image.startsWith("http");
+      if (isImageFile) {
+        return `<img src="${image}" alt="${title}" style="width:100%;height:100%;object-fit:cover;">`;
+      }
+      return image;
+    }
+
+    function getReserveLink(gift) {
+      const message = `Olá! Quero presentear vocês com: ${gift.title} (${gift.price}).`;
+      if (whatsappNumber) {
+        return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      }
+      return `mailto:?subject=${encodeURIComponent("Presente de casamento")}&body=${encodeURIComponent(message)}`;
+    }
+
+    function renderBankDetails() {
+      const rows = [
+        ["Nome", bankInfo.nome],
+        ["Banco", bankInfo.banco],
+        ["IBAN / Pix", bankInfo.iban],
+        ["BIC / SWIFT", bankInfo.bic],
+        ["Referência", bankInfo.referencia]
+      ];
+
+      bankDetails.innerHTML = rows.map(([label, value]) => `
+        <div class="bank-row">
+          <span>${label}</span>
+          <strong>${value}</strong>
+        </div>
+      `).join("");
+    }
+
+    function copyBankDetails() {
+      const text = `
+Nome: ${bankInfo.nome}
+Banco: ${bankInfo.banco}
+IBAN / Pix: ${bankInfo.iban}
+BIC / SWIFT: ${bankInfo.bic}
+Referência: ${bankInfo.referencia}
+      `.trim();
+
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Dados da conta copiados com sucesso!");
+      }).catch(() => {
+        alert("Não foi possível copiar automaticamente. Você pode selecionar e copiar os dados manualmente.");
+      });
+    }
+
+    renderFilters();
+    renderGifts();
+    renderBankDetails();
+  </script>
+</body>
+</html>
